@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Expense</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:500px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h1{
+            text-align:center;
+            color:#2c3e50;
+        }
+
+        label{
+            display:block;
+            margin-top:15px;
+            font-weight:bold;
+        }
+
+        input,
+        select,
+        textarea{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            box-sizing:border-box;
+        }
+
+        textarea{
+            resize:none;
+        }
+
+        .btn{
+            width:100%;
+            padding:12px;
+            margin-top:20px;
+            background:#3498db;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .btn:hover{
+            background:#2980b9;
+        }
+
+        .back{
+            display:block;
+            text-align:center;
+            margin-top:20px;
+            text-decoration:none;
+            color:#3498db;
+        }
+
+        .back:hover{
+            text-decoration:underline;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+
+
+    <form action="{{ url_for('update_expense', id=expense[0]) }}" method="POST">
+
+        <label>Amount</label>
+        <input
+            type="number"
+            name="amount"
+            step="0.01"
+            value="{{ expense[1] }}"
+            required
+        >
+
+        <label>Category</label>
+
+        <select name="category">
+
+            <option {% if expense[2]=="Food" %}selected{% endif %}>Food</option>
+
+            <option {% if expense[2]=="Travel" %}selected{% endif %}>Travel</option>
+
+            <option {% if expense[2]=="Shopping" %}selected{% endif %}>Shopping</option>
+
+            <option {% if expense[2]=="Entertainment" %}selected{% endif %}>Entertainment</option>
+
+            <option {% if expense[2]=="Bills" %}selected{% endif %}>Bills</option>
+
+            <option {% if expense[2]=="Health" %}selected{% endif %}>Health</option>
+
+            <option {% if expense[2]=="Other" %}selected{% endif %}>Other</option>
+
+        </select>
+
+        <label>Description</label>
+
+        <textarea
+            name="description"
+            rows="4"
+        >{{ expense[3] }}</textarea>
+
+        <label>Expense Date</label>
+
+        <input
+            type="date"
+            name="expense_date"
+            value="{{ expense[4] }}"
+            required
+        >
+
+        <button class="btn" type="submit">
+            Update Expense
+        </button>
+
+    </form>
+
+    <a href="/view_expenses" class="back">
+        ← Back to Expense List
+    </a>
+
+</div>
+
+</body>
+</html>

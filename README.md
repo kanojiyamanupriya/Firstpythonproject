@@ -1,4 +1,4 @@
-# 💰 Flask Expense Tracker
+# Flask Expense Tracker
 
 A full-stack web application to track personal expenses, built with Flask and MySQL. Users can add, view, edit, delete, search, and filter expenses through a simple web interface.
 
